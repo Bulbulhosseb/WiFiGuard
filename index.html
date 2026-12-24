@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100b20">
+<title>WiFiGuard</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100b20;color:white;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+header{
+ padding:20px;display:flex;align-items:center;
+ justify-content:space-between;
+ background:#19132b;border-bottom:1px solid #30234c;
+ position:sticky;top:0;z-index:5;
+}
+.logo{font-size:23px;font-weight:800;color:#c6a4ff}
+.logo span{color:white}
+button{
+ border:0;border-radius:12px;padding:13px;
+ font-size:14px;font-weight:bold;cursor:pointer;
+}
+.main{padding:17px;padding-bottom:90px}
+.card{
+ background:linear-gradient(145deg,#24183e,#19132c);
+ border:1px solid #3c2b5d;border-radius:18px;
+ padding:17px;margin-bottom:15px;
+}
+.hero{
+ background:linear-gradient(135deg,#6536b5,#25154b);
+ text-align:center;padding:25px 15px;
+}
+.hero .wifi{font-size:55px}
+h2{font-size:19px;margin:5px 0 13px}
+h3{font-size:15px;margin:0 0 10px}
+p{font-size:13px;color:#bdb1d5;line-height:1.6}
+.status{
+ display:inline-block;background:#174a38;color:#70efad;
+ padding:7px 13px;border-radius:30px;font-size:12px;
+}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.stat strong{font-size:26px;display:block;margin:9px 0}
+.stat small{color:#bdb1d5}
+.stat .ico{font-size:24px}
+.primary{background:#8251df;color:white;width:100%}
+.green{background:#087e52;color:white;flex:1}
+.red{background:#a92b51;color:white;flex:1}
+.gray{background:#382b50;color:white;width:100%}
+.row{display:flex;gap:9px;align-items:center}
+.device{
+ display:flex;align-items:center;gap:12px;
+ padding:13px 0;border-bottom:1px solid #392c50;
+}
+.device:last-child{border:0}
+.device .phone{font-size:27px}
+.device .info{flex:1}
+.device small{color:#aaa0bd}
+.online{color:#66e9a6;font-size:12px}
+.blocked{color:#ff718c;font-size:12px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#1b1430;border-top:1px solid #392b55;
+ display:flex;justify-content:space-around;
+ padding:12px 4px;z-index:6;
+}
+nav button{
+ background:none;color:#bcaed7;
+ font-size:11px;padding:7px 5px;
+}
+nav button.active{color:#c59cff}
+nav span{display:block;font-size:20px;margin-bottom:4px}
+.page{display:none}
+.page.active{display:block}
+input,select{
+ width:100%;padding:14px;margin:8px 0 15px;
+ background:#100b20;color:white;
+ border:1px solid #554171;border-radius:10px;
+ outline:none;
+}
+label{font-size:13px;color:#d7c9ec}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#000b;z-index:20;
+ align-items:center;justify-content:center;padding:20px;
+}
+.modalbox{
+ background:#24183e;border:1px solid #7553a4;
+ border-radius:20px;padding:22px;width:100%;max-width:390px;
+}
+.modalbox h2{text-align:center;color:#d0aaff}
+.modalbox p{text-align:center}
+.footer{text-align:center;color:#807391;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🛡 WiFi<span>Guard</span></div>
+ <button class="gray" style="width:auto;padding:10px" onclick="showPage('requests')">🔔</button>
+</header>
+
+<main class="main">
+
+<section id="home" class="page active">
+
+ <div class="card hero">
+  <div class="wifi">🛡️</div>
+  <h2>Welcome to WiFiGuard</h2>
+  <p>Your WiFi. Your Permission.</p>
+  <span class="status">● Demo Mode</span>
+ </div>
+
+ <div class="card">
+  <h3>📡 My WiFi Network</h3>
+  <h2 id="networkName">My WiFi Network</h2>
+  <p id="networkStatus">Router এখনো Setup করা হয়নি।</p>
+  <button class="primary" onclick="showPage('setup')">＋ Add My Router</button>
+ </div>
+
+ <div class="grid">
+  <div class="card stat">
+   <div class="ico">📱</div>
+   <strong>0</strong><small>Connected Devices</small>
+  </div>
+  <div class="card stat">
+   <div class="ico">⏳</div>
+   <strong id="pendingCount">0</strong><small>Pending Requests</small>
+  </div>
+  <div class="card stat">
+   <div class="ico">🛡️</div>
+   <strong>0</strong><small>Approved Devices</small>
+  </div>
+  <div class="card stat">
+   <div class="ico">🚫</div>
+   <strong>0</strong><small>Blocked Devices</small>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>🔔 Connection Requests</h3>
+  <p>নতুন ডিভাইসের অনুমতির অনুরোধ এখানে দেখা যাবে।</p>
+  <button class="gray" onclick="showPage('requests')">View Requests</button>
+ </div>
+
+ <div class="card">
+  <h3>⚙️ Quick Settings</h3>
+  <button class="gray" onclick="showPage('devices')">📱 Manage Devices</button><br><br>
+  <button class="gray" onclick="showPage('setup')">📡 Router Setup</button><br><br>
+  <button class="gray" onclick="openFunny()">😂 Funny Popup Preview</button>
+ </div>
+
+</section>
+
+<section id="setup" class="page">
+ <h2>📡 Easy Router Setup</h2>
+ <p>কয়েকটি সহজ ধাপে নিজের Router যুক্ত করার চেষ্টা করুন।</p>
+
+ <div class="card">
+  <h3>Step 1: Select Router Brand</h3>
+  <label>Router Company</label>
+  <select id="brand">
+   <option>TP-Link</option>
+   <option>Tenda</option>
+   <option>Huawei</option>
+   <option>ZTE</option>
+   <option>Xiaomi</option>
+   <option>D-Link</option>
+   <option>Other / Unknown</option>
+  </select>
+
+  <label>Router Model (Optional)</label>
+  <input id="model" placeholder="যেমন: Archer C6">
+
+  <label>Router Gateway IP</label>
+  <input id="gateway" placeholder="যেমন: 192.168.1.1">
+
+  <button class="primary" onclick="checkRouter()">Continue →</button>
+ </div>
+
+ <div class="card">
+  <h3>🔍 Router খুঁজে পাচ্ছেন না?</h3>
+  <p>ফোনের WiFi Settings থেকে Gateway বা Router IP দেখুন।</p>
+  <button class="gray" onclick="alert('ফোনের Settings → WiFi → Connected Network → Advanced → Gateway দেখুন।')">How to Find Router IP</button>
+ </div>
+</section>
+
+<section id="devices" class="page">
+ <h2>📱 Connected Devices</h2>
+ <div class="card">
+  <p>বাস্তব ডিভাইসের তথ্য Router Integration যুক্ত হওয়ার পর দেখা যাবে।</p>
+  <div id="deviceList">এখনো কোনো ডিভাইস পাওয়া যায়নি।</div>
+ </div>
+</section>
+
+<section id="requests" class="page">
+ <h2>🔔 Approval Requests</h2>
+ <div class="card">
+  <p>নতুন ডিভাইসের Request এলে এখানে দেখা যাবে।</p>
+  <p>বাস্তব Approve / Reject কার্যক্রম Router-এর সঙ্গে সংযোগ হওয়ার পর চালু হবে।</p>
+  <button class="primary" onclick="demoRequest()">Preview Demo Request</button>
+  <div id="requestList"></div>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h2>⚙️ Settings</h2>
+ <div class="card">
+  <h3>WiFiGuard Settings</h3>
+  <p>App Version: 1.0.0 Demo</p>
+  <p>Theme: Dark Purple + Neon Blue</p>
+  <p>Security: Router Integration Pending</p>
+  <button class="gray" onclick="openFunny()">Funny Popup Preview</button>
+ </div>
+</section>
+
+<div class="footer">WiFiGuard © 2026 · Your WiFi. Your Permission.</div>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>Home</button>
+ <button onclick="showPage('devices',this)"><span>📱</span>Devices</button>
+ <button onclick="showPage('requests',this)"><span>🔔</span>Requests</button>
+ <button onclick="showPage('setup',this)"><span>📡</span>Setup</button>
+ <button onclick="showPage('settings',this)"><span>⚙️</span>Settings</button>
+</nav>
+
+<div class="modal" id="funny">
+ <div class="modalbox">
+  <h2>😎 দাঁড়ান!</h2>
+  <div style="font-size:55px;text-align:center">👮‍♂️🛑</div>
+  <h2 style="color:white">এই WiFi কি আপনার বাবার?</h2>
+  <p>মালিকের অনুমতি ছাড়া এখানে ইন্টারনেট চালানো নিষেধ! 😂</p>
+  <div style="background:#6d45b4;padding:12px;border-radius:12px;text-align:center">
+   🛡 Owner Approval Required
+  </div>
+  <p>আপনার Request মালিকের কাছে পাঠানো হয়েছে।</p>
+  <button class="primary" onclick="closeFunny()">ঠিক আছে 😂</button>
+ </div>
+</div>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button')[0].classList.add('active');
+}
+function openFunny(){
+ document.getElementById('funny').style.display='flex';
+}
+function closeFunny(){
+ document.getElementById('funny').style.display='none';
+}
+function checkRouter(){
+ let brand=document.getElementById('brand').value;
+ let model=document.getElementById('model').value;
+ let ip=document.getElementById('gateway').value.trim();
+ if(!ip){
+  alert('Router Gateway IP লিখুন।');
+  return;
+ }
+ let valid=/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/.test(ip);
+ if(!valid){
+  alert('সঠিক IPv4 Gateway IP লিখুন।');
+  return;
+ }
+ alert('Router তথ্য নেওয়া হয়েছে।\\nBrand: '+brand+'\\nModel: '+(model||'Unknown')+'\\nGateway: '+ip+'\\n\\nএটি এখনো শুধু Demo Setup। বাস্তব Router Integration পরের ধাপে যুক্ত হবে।');
+}
+function demoRequest(){
+ let list=document.getElementById('requestList');
+ list.innerHTML=`
+ <hr style="border-color:#49345f">
+ <h3>📱 Demo Android Device</h3>
+ <p>Demo Request · বাস্তব ডিভাইস নয়</p>
+ <div class="row">
+ <button class="green" onclick="demoAction('Approved')">Approve</button>
+ <button class="red" onclick="demoAction('Rejected')">Reject</button>
+ </div>`;
+ document.getElementById('pendingCount').textContent='1';
+}
+function demoAction(action){
+ alert('Demo Request: '+action);
+ document.getElementById('requestList').innerHTML='';
+ document.getElementById('pendingCount').textContent='0';
+}
+</script>
+</body>
+</html>
