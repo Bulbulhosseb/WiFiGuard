@@ -1,294 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#100b20">
-<title>WiFiGuard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#d92f35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>WiFiGuard — Offline WiFi Manager</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#100b20;color:white;
- font-family:Arial,"Noto Sans Bengali",sans-serif;
-}
-header{
- padding:20px;display:flex;align-items:center;
- justify-content:space-between;
- background:#19132b;border-bottom:1px solid #30234c;
- position:sticky;top:0;z-index:5;
-}
-.logo{font-size:23px;font-weight:800;color:#c6a4ff}
-.logo span{color:white}
-button{
- border:0;border-radius:12px;padding:13px;
- font-size:14px;font-weight:bold;cursor:pointer;
-}
-.main{padding:17px;padding-bottom:90px}
-.card{
- background:linear-gradient(145deg,#24183e,#19132c);
- border:1px solid #3c2b5d;border-radius:18px;
- padding:17px;margin-bottom:15px;
-}
-.hero{
- background:linear-gradient(135deg,#6536b5,#25154b);
- text-align:center;padding:25px 15px;
-}
-.hero .wifi{font-size:55px}
-h2{font-size:19px;margin:5px 0 13px}
-h3{font-size:15px;margin:0 0 10px}
-p{font-size:13px;color:#bdb1d5;line-height:1.6}
-.status{
- display:inline-block;background:#174a38;color:#70efad;
- padding:7px 13px;border-radius:30px;font-size:12px;
-}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.stat strong{font-size:26px;display:block;margin:9px 0}
-.stat small{color:#bdb1d5}
-.stat .ico{font-size:24px}
-.primary{background:#8251df;color:white;width:100%}
-.green{background:#087e52;color:white;flex:1}
-.red{background:#a92b51;color:white;flex:1}
-.gray{background:#382b50;color:white;width:100%}
-.row{display:flex;gap:9px;align-items:center}
-.device{
- display:flex;align-items:center;gap:12px;
- padding:13px 0;border-bottom:1px solid #392c50;
-}
-.device:last-child{border:0}
-.device .phone{font-size:27px}
-.device .info{flex:1}
-.device small{color:#aaa0bd}
-.online{color:#66e9a6;font-size:12px}
-.blocked{color:#ff718c;font-size:12px}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#1b1430;border-top:1px solid #392b55;
- display:flex;justify-content:space-around;
- padding:12px 4px;z-index:6;
-}
-nav button{
- background:none;color:#bcaed7;
- font-size:11px;padding:7px 5px;
-}
-nav button.active{color:#c59cff}
-nav span{display:block;font-size:20px;margin-bottom:4px}
-.page{display:none}
-.page.active{display:block}
-input,select{
- width:100%;padding:14px;margin:8px 0 15px;
- background:#100b20;color:white;
- border:1px solid #554171;border-radius:10px;
- outline:none;
-}
-label{font-size:13px;color:#d7c9ec}
-.modal{
- display:none;position:fixed;inset:0;
- background:#000b;z-index:20;
- align-items:center;justify-content:center;padding:20px;
-}
-.modalbox{
- background:#24183e;border:1px solid #7553a4;
- border-radius:20px;padding:22px;width:100%;max-width:390px;
-}
-.modalbox h2{text-align:center;color:#d0aaff}
-.modalbox p{text-align:center}
-.footer{text-align:center;color:#807391;font-size:11px;padding:15px}
+:root{--red:#d92f35;--red2:#f04b50;--ink:#20232a;--muted:#737985;--line:#eceef1;--bg:#f7f8fa;--green:#15945b;--amber:#c78313;--shadow:0 8px 28px rgba(30,35,45,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:540px;margin:auto;min-height:100dvh;background:var(--bg);padding-bottom:86px}
+.top{background:#fff;padding:calc(13px + env(safe-area-inset-top)) 17px 15px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.logo{height:43px;width:43px;border-radius:14px;background:var(--red);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 5px 13px #d92f3533}
+.brand b{font-size:18px;letter-spacing:-.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.2px;margin-top:1px}
+.iconbtn{border:1px solid var(--line);background:white;width:40px;height:40px;border-radius:13px;color:#424650;font-size:18px}
+.offline{display:flex;align-items:center;gap:7px;color:#777;font-size:11px;margin-top:11px}.dot{height:7px;width:7px;background:#15945b;border-radius:50%;display:inline-block}
+main{padding:17px}
+.hero{background:linear-gradient(125deg,#c9252d,#ed4a4f);border-radius:22px;padding:19px;color:#fff;box-shadow:0 10px 24px #d92f3529;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:160px;height:160px;border:1px solid #ffffff24;border-radius:50%;right:-45px;top:-65px;box-shadow:0 0 0 22px #ffffff0d,0 0 0 45px #ffffff09}
+.herohead{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.eyebrow{font-size:11px;opacity:.82;letter-spacing:1px}.hero h1{font-size:23px;margin:5px 0 2px}.hero p{font-size:12px;opacity:.86;margin:0}
+.pill{border:1px solid #ffffff60;background:#ffffff1b;border-radius:20px;padding:6px 10px;font-size:10px}
+.herofoot{display:flex;align-items:end;justify-content:space-between;margin-top:22px;position:relative;z-index:1}
+.stat strong{font-size:25px;display:block}.stat span{font-size:11px;opacity:.8}
+.primary{border:0;background:#fff;color:var(--red);font-weight:700;padding:10px 13px;border-radius:12px;font-size:12px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 1px 12px}.sectionhead h2{font-size:15px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:17px;min-height:105px;padding:13px 7px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 12px #20232a05;color:var(--ink)}
+.tile:active{transform:scale(.97);background:#fff8f8}.tile .ico{height:43px;width:43px;border-radius:14px;background:#fff0f0;display:grid;place-items:center;color:var(--red);font-size:21px}.tile b{font-size:11px;font-weight:650;text-align:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 3px 13px #20232a05;margin-top:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}.small{font-size:11px;color:var(--muted)}
+.badge{font-size:10px;border-radius:20px;padding:5px 9px;background:#f1f2f4;color:#686e78}.badge.green{background:#e8f7ef;color:#13824f}.badge.red{background:#fff0f0;color:var(--red)}.badge.amber{background:#fff5e4;color:#a66c0c}
+.action{border:0;border-radius:12px;background:var(--red);color:white;padding:11px 14px;font-weight:700;font-size:12px}.action.light{background:#fff0f0;color:var(--red)}.action.gray{background:#f0f1f3;color:#444}.action.green{background:#168b57}.action.danger{background:#fff0f0;color:#c52d33}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0f1f3}.item:last-child{border:0;padding-bottom:0}.avatar{width:39px;height:39px;border-radius:13px;background:#fff0f0;color:var(--red);display:grid;place-items:center;font-size:18px;flex:none}.itemmain{flex:1;min-width:0}.itemmain b{font-size:12px;display:block}.itemmain small{font-size:10px;color:var(--muted)}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);height:72px;padding:8px 13px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:8}
+.navbtn{border:0;background:transparent;color:#8b9099;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:60px;font-size:19px}.navbtn span{font-size:9px}.navbtn.active{color:var(--red)}
+.pagehead{display:flex;align-items:center;gap:10px;margin:2px 0 16px}.back{border:1px solid var(--line);background:#fff;border-radius:12px;width:38px;height:38px;font-size:18px}.pagehead h2{font-size:18px;margin:0}.pagehead p{font-size:10px;color:var(--muted);margin:2px 0 0}
+.field{margin:12px 0}.field label{display:block;font-size:11px;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #e4e6ea;border-radius:12px;padding:12px;background:#fff;outline:none;font-size:13px;color:var(--ink)}.field input:focus,.field select:focus{border-color:#e77b7e;box-shadow:0 0 0 3px #d92f3512}
+.notice{padding:12px;border-radius:13px;background:#fff7e9;color:#8b641e;font-size:11px;line-height:1.6;margin:12px 0}.empty{text-align:center;padding:27px 10px;color:var(--muted)}.empty div{font-size:31px;margin-bottom:7px}.empty b{color:var(--ink);font-size:13px;display:block;margin-bottom:4px}
+.switch{width:43px;height:25px;border-radius:20px;background:#d9dce1;border:0;padding:3px}.switch:after{content:"";display:block;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s}.switch.on{background:var(--red)}.switch.on:after{transform:translateX(18px)}
+.toast{position:fixed;bottom:88px;left:50%;transform:translate(-50%,15px);background:#252830;color:white;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modalwrap{position:fixed;inset:0;background:#171a20a8;z-index:30;display:none;align-items:end;justify-content:center}.modalwrap.show{display:flex}.modal{background:#fff;border-radius:22px 22px 0 0;width:min(540px,100%);padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}.modal h3{margin:0 0 6px;font-size:17px}.close{border:0;background:#f2f3f5;border-radius:10px;width:32px;height:32px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+@media(min-width:540px){body{padding:14px 0}.app{border-radius:25px;overflow:hidden;box-shadow:0 10px 50px #20232a16}.bottom{bottom:14px;border-radius:0 0 25px 25px}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">🛡 WiFi<span>Guard</span></div>
- <button class="gray" style="width:auto;padding:10px" onclick="showPage('requests')">🔔</button>
+<div class="app">
+<header class="top">
+ <div class="toprow">
+  <div class="brand"><div class="logo">⌁</div><div><b>WiFiGuard</b><small>SMART WIFI CONTROL</small></div></div>
+  <button class="iconbtn" onclick="showNotifications()" aria-label="Notifications">♧</button>
+ </div>
+ <div class="offline"><i class="dot"></i><span id="netText">Offline-ready • Local mode</span><span style="margin-left:auto" class="badge green">LOCAL</span></div>
 </header>
-
-<main class="main">
-
-<section id="home" class="page active">
-
- <div class="card hero">
-  <div class="wifi">🛡️</div>
-  <h2>Welcome to WiFiGuard</h2>
-  <p>Your WiFi. Your Permission.</p>
-  <span class="status">● Demo Mode</span>
- </div>
-
- <div class="card">
-  <h3>📡 My WiFi Network</h3>
-  <h2 id="networkName">My WiFi Network</h2>
-  <p id="networkStatus">Router এখনো Setup করা হয়নি।</p>
-  <button class="primary" onclick="showPage('setup')">＋ Add My Router</button>
- </div>
-
- <div class="grid">
-  <div class="card stat">
-   <div class="ico">📱</div>
-   <strong>0</strong><small>Connected Devices</small>
-  </div>
-  <div class="card stat">
-   <div class="ico">⏳</div>
-   <strong id="pendingCount">0</strong><small>Pending Requests</small>
-  </div>
-  <div class="card stat">
-   <div class="ico">🛡️</div>
-   <strong>0</strong><small>Approved Devices</small>
-  </div>
-  <div class="card stat">
-   <div class="ico">🚫</div>
-   <strong>0</strong><small>Blocked Devices</small>
-  </div>
- </div>
-
- <div class="card">
-  <h3>🔔 Connection Requests</h3>
-  <p>নতুন ডিভাইসের অনুমতির অনুরোধ এখানে দেখা যাবে।</p>
-  <button class="gray" onclick="showPage('requests')">View Requests</button>
- </div>
-
- <div class="card">
-  <h3>⚙️ Quick Settings</h3>
-  <button class="gray" onclick="showPage('devices')">📱 Manage Devices</button><br><br>
-  <button class="gray" onclick="showPage('setup')">📡 Router Setup</button><br><br>
-  <button class="gray" onclick="openFunny()">😂 Funny Popup Preview</button>
- </div>
-
-</section>
-
-<section id="setup" class="page">
- <h2>📡 Easy Router Setup</h2>
- <p>কয়েকটি সহজ ধাপে নিজের Router যুক্ত করার চেষ্টা করুন।</p>
-
- <div class="card">
-  <h3>Step 1: Select Router Brand</h3>
-  <label>Router Company</label>
-  <select id="brand">
-   <option>TP-Link</option>
-   <option>Tenda</option>
-   <option>Huawei</option>
-   <option>ZTE</option>
-   <option>Xiaomi</option>
-   <option>D-Link</option>
-   <option>Other / Unknown</option>
-  </select>
-
-  <label>Router Model (Optional)</label>
-  <input id="model" placeholder="যেমন: Archer C6">
-
-  <label>Router Gateway IP</label>
-  <input id="gateway" placeholder="যেমন: 192.168.1.1">
-
-  <button class="primary" onclick="checkRouter()">Continue →</button>
- </div>
-
- <div class="card">
-  <h3>🔍 Router খুঁজে পাচ্ছেন না?</h3>
-  <p>ফোনের WiFi Settings থেকে Gateway বা Router IP দেখুন।</p>
-  <button class="gray" onclick="alert('ফোনের Settings → WiFi → Connected Network → Advanced → Gateway দেখুন।')">How to Find Router IP</button>
- </div>
-</section>
-
-<section id="devices" class="page">
- <h2>📱 Connected Devices</h2>
- <div class="card">
-  <p>বাস্তব ডিভাইসের তথ্য Router Integration যুক্ত হওয়ার পর দেখা যাবে।</p>
-  <div id="deviceList">এখনো কোনো ডিভাইস পাওয়া যায়নি।</div>
- </div>
-</section>
-
-<section id="requests" class="page">
- <h2>🔔 Approval Requests</h2>
- <div class="card">
-  <p>নতুন ডিভাইসের Request এলে এখানে দেখা যাবে।</p>
-  <p>বাস্তব Approve / Reject কার্যক্রম Router-এর সঙ্গে সংযোগ হওয়ার পর চালু হবে।</p>
-  <button class="primary" onclick="demoRequest()">Preview Demo Request</button>
-  <div id="requestList"></div>
- </div>
-</section>
-
-<section id="settings" class="page">
- <h2>⚙️ Settings</h2>
- <div class="card">
-  <h3>WiFiGuard Settings</h3>
-  <p>App Version: 1.0.0 Demo</p>
-  <p>Theme: Dark Purple + Neon Blue</p>
-  <p>Security: Router Integration Pending</p>
-  <button class="gray" onclick="openFunny()">Funny Popup Preview</button>
- </div>
-</section>
-
-<div class="footer">WiFiGuard © 2026 · Your WiFi. Your Permission.</div>
-</main>
-
-<nav>
- <button class="active" onclick="showPage('home',this)"><span>⌂</span>Home</button>
- <button onclick="showPage('devices',this)"><span>📱</span>Devices</button>
- <button onclick="showPage('requests',this)"><span>🔔</span>Requests</button>
- <button onclick="showPage('setup',this)"><span>📡</span>Setup</button>
- <button onclick="showPage('settings',this)"><span>⚙️</span>Settings</button>
+<main id="view"></main>
+<nav class="bottom">
+ <button class="navbtn active" data-page="home" onclick="go('home')">⌂<span>Home</span></button>
+ <button class="navbtn" data-page="router" onclick="go('router')">▣<span>Router</span></button>
+ <button class="navbtn" data-page="devices" onclick="go('devices')">▦<span>Devices</span></button>
+ <button class="navbtn" data-page="requests" onclick="go('requests')">♧<span>Requests</span></button>
+ <button class="navbtn" data-page="settings" onclick="go('settings')">⚙<span>Settings</span></button>
 </nav>
-
-<div class="modal" id="funny">
- <div class="modalbox">
-  <h2>😎 দাঁড়ান!</h2>
-  <div style="font-size:55px;text-align:center">👮‍♂️🛑</div>
-  <h2 style="color:white">এই WiFi কি আপনার বাবার?</h2>
-  <p>মালিকের অনুমতি ছাড়া এখানে ইন্টারনেট চালানো নিষেধ! 😂</p>
-  <div style="background:#6d45b4;padding:12px;border-radius:12px;text-align:center">
-   🛡 Owner Approval Required
-  </div>
-  <p>আপনার Request মালিকের কাছে পাঠানো হয়েছে।</p>
-  <button class="primary" onclick="closeFunny()">ঠিক আছে 😂</button>
- </div>
 </div>
-
+<div class="toast" id="toast"></div>
+<div class="modalwrap" id="modalwrap" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
 <script>
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- else document.querySelectorAll('nav button')[0].classList.add('active');
+const KEY='wifiguard_phase1_v1';
+const defaults={router:null,devices:[],requests:[],history:[],settings:{funny:true,notifications:true,theme:'white-red'},role:'owner'};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(defaults)}catch(e){data=JSON.parse(JSON.stringify(defaults))}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function setActive(p){document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p))}
+function go(p){setActive(p);({home:home,router:routerPage,devices:devicesPage,requests:requestsPage,settings:settingsPage,security:securityPage,history:historyPage,help:helpPage,about:aboutPage})[p]?.()}
+function pageHead(title,sub=''){return `<div class="pagehead"><button class="back" onclick="go('home')">‹</button><div><h2>${title}</h2><p>${sub}</p></div></div>`}
+function home(){
+ let r=data.router;
+ document.getElementById('view').innerHTML=`
+ <section class="hero"><div class="herohead"><div><div class="eyebrow">YOUR NETWORK</div><h1>${r?esc(r.name):'Welcome to WiFiGuard'}</h1><p>${r?esc(r.brand||'Router added'):'Your WiFi, your rules.'}</p></div><span class="pill">● ${r?'SAVED':'SETUP'}</span></div>
+ <div class="herofoot"><div class="stat"><strong>${data.devices.length}</strong><span>Saved devices</span></div><div class="stat"><strong>${data.requests.filter(x=>x.status==='Pending').length}</strong><span>Pending requests</span></div><button class="primary" onclick="go('router')">${r?'Manage Router':'＋ Add Router'}</button></div></section>
+ <div class="sectionhead"><h2>Quick Menu</h2><span>সব ফিচার এক জায়গায়</span></div>
+ <div class="grid">
+ ${tile('▣','My Router',"router")}${tile('▦','Devices',"devices")}${tile('♧','Access Requests',"requests")}${tile('◈','Security Center',"security")}${tile('◷','Access History',"history")}${tile('⌘','Guest Access',"guest")}${tile('▤','QR Tools',"qr")}${tile('⚙','Settings',"settings")}${tile('?','Help Center',"help")}${tile('♥','About',"about")}
+ </div>
+ <div class="sectionhead"><h2>Network Overview</h2><span>Saved information</span></div>
+ <div class="card"><div class="row"><div><b style="font-size:13px">Router connection</b><div class="muted">${r?'Router profile saved locally':'No router configured yet'}</div></div><span class="badge ${r?'green':'amber'}">${r?'Saved':'Not set'}</span></div><div class="notice">Phase 1 হলো Offline UI ও লোকাল ডেটা ডেমো। এখানে দেখানো তথ্য বাস্তব রাউটারের Live Status নয়।</div><button class="action" onclick="go('router')">${r?'View router details':'Set up your router'}</button></div>`;
 }
-function openFunny(){
- document.getElementById('funny').style.display='flex';
+function tile(icon,label,target){return `<button class="tile" onclick="openTile('${target}')"><span class="ico">${icon}</span><b>${label}</b></button>`}
+function openTile(t){if(t==='guest'){guestPage();return}if(t==='qr'){qrPage();return}go(t)}
+function routerPage(){
+ let r=data.router;
+ document.getElementById('view').innerHTML=pageHead('My Router','রাউটারের তথ্য অফলাইনে সংরক্ষণ করুন')+
+ (r?`<div class="card"><div class="row"><div class="avatar">▣</div><span class="badge green">Saved locally</span></div><h3 style="margin:12px 0 4px">${esc(r.name)}</h3><div class="muted">${esc(r.brand)} • ${esc(r.model||'Model not specified')}</div><hr><div class="row"><span class="muted">Router IP</span><b>${esc(r.ip||'Not entered')}</b></div><div class="row" style="margin-top:10px"><span class="muted">Connection type</span><b>Not connected</b></div><div class="notice">এই প্রোফাইলটি শুধু ফোনে সেভ আছে। Phase 1-এ Router API pairing বা Live Control চালু হয়নি।</div><div class="actions"><button class="action light" onclick="routerForm()">Edit details</button><button class="action danger" onclick="deleteRouter()">Remove router</button></div></div>`:
+ `<div class="card"><div class="empty"><div>▣</div><b>এখনো কোনো Router যোগ করা হয়নি</b>প্রথমে নিজের রাউটারের তথ্য যোগ করুন।</div><button class="action" style="width:100%" onclick="routerForm()">＋ Add your router</button></div>`) +
+ `<div class="card"><b style="font-size:13px">Supported brand directory</b><p class="muted">TP-Link, Tenda, Huawei, MikroTik, ASUS, D-Link, Netgear, OpenWrt ও অন্যান্য। প্রকৃত নিয়ন্ত্রণ মডেল ও API-এর ওপর নির্ভর করবে।</p></div>`;
 }
-function closeFunny(){
- document.getElementById('funny').style.display='none';
+function routerForm(){
+ let r=data.router||{};
+ showModal(`<div class="row"><h3>Add Router Profile</h3><button class="close" onclick="closeModal()">✕</button></div><p class="muted">এই তথ্য শুধু এই ফোনে সংরক্ষিত হবে। Admin password এখানে দেবেন না।</p>
+ <form onsubmit="saveRouter(event)">
+ <div class="field"><label>Router-এর নাম</label><input name="name" required maxlength="35" value="${esc(r.name||'My Home WiFi')}" placeholder="যেমন: Home WiFi"></div>
+ <div class="field"><label>Router Brand</label><select name="brand">${['TP-Link','Tenda','Huawei','MikroTik','ASUS','D-Link','Netgear','OpenWrt','Other'].map(x=>`<option ${r.brand===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="field"><label>Model (ঐচ্ছিক)</label><input name="model" value="${esc(r.model||'')}" placeholder="Router model"></div>
+ <div class="field"><label>Router IP (ঐচ্ছিক)</label><input name="ip" value="${esc(r.ip||'')}" placeholder="যেমন 192.168.0.1" inputmode="decimal"></div>
+ <button class="action" style="width:100%">Save Router Profile</button></form>`);
 }
-function checkRouter(){
- let brand=document.getElementById('brand').value;
- let model=document.getElementById('model').value;
- let ip=document.getElementById('gateway').value.trim();
- if(!ip){
-  alert('Router Gateway IP লিখুন।');
-  return;
- }
- let valid=/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/.test(ip);
- if(!valid){
-  alert('সঠিক IPv4 Gateway IP লিখুন।');
-  return;
- }
- alert('Router তথ্য নেওয়া হয়েছে।\\nBrand: '+brand+'\\nModel: '+(model||'Unknown')+'\\nGateway: '+ip+'\\n\\nএটি এখনো শুধু Demo Setup। বাস্তব Router Integration পরের ধাপে যুক্ত হবে।');
+function saveRouter(e){e.preventDefault();let f=new FormData(e.target);data.router={name:f.get('name').trim(),brand:f.get('brand'),model:f.get('model').trim(),ip:f.get('ip').trim()};save();closeModal();routerPage();toast('Router profile ফোনে সেভ হয়েছে');}
+function deleteRouter(){if(confirm('Router profile মুছে ফেলবেন?')){data.router=null;save();routerPage();toast('Router profile removed')}}
+function devicesPage(){
+ let rows=data.devices.map((d,i)=>`<div class="item"><div class="avatar">▣</div><div class="itemmain"><b>${esc(d.name)}</b><small>${esc(d.kind)} • ${esc(d.note||'Saved device')}</small></div><button class="action danger" onclick="removeDevice(${i})">Remove</button></div>`).join('');
+ document.getElementById('view').innerHTML=pageHead('Devices','আপনার সংরক্ষিত ডিভাইসের তালিকা')+`<div class="card"><div class="row"><b style="font-size:13px">Saved devices</b><span class="badge">${data.devices.length} total</span></div>${rows||`<div class="empty"><div>▦</div><b>কোনো ডিভাইস নেই</b>ডেমো তালিকার জন্য একটি ডিভাইস যোগ করুন।</div>`}<button class="action" style="width:100%;margin-top:12px" onclick="deviceForm()">＋ Add device</button></div><div class="notice">এখানে যোগ করা ডিভাইসগুলো কেবল স্থানীয় তালিকা। এগুলো রাউটারে ব্লক বা অনুমোদন করা হচ্ছে না।</div>`;
 }
-function demoRequest(){
- let list=document.getElementById('requestList');
- list.innerHTML=`
- <hr style="border-color:#49345f">
- <h3>📱 Demo Android Device</h3>
- <p>Demo Request · বাস্তব ডিভাইস নয়</p>
- <div class="row">
- <button class="green" onclick="demoAction('Approved')">Approve</button>
- <button class="red" onclick="demoAction('Rejected')">Reject</button>
- </div>`;
- document.getElementById('pendingCount').textContent='1';
+function deviceForm(){showModal(`<div class="row"><h3>Add saved device</h3><button class="close" onclick="closeModal()">✕</button></div><form onsubmit="saveDevice(event)"><div class="field"><label>Device name</label><input name="name" required placeholder="যেমন: My Phone"></div><div class="field"><label>Device type</label><select name="kind"><option>Android</option><option>iPhone</option><option>Laptop</option><option>Tablet</option><option>Other</option></select></div><div class="field"><label>Note</label><input name="note" placeholder="ঐচ্ছিক"></div><button class="action" style="width:100%">Save device</button></form>`)}
+function saveDevice(e){e.preventDefault();let f=new FormData(e.target);data.devices.push({name:f.get('name').trim(),kind:f.get('kind'),note:f.get('note').trim()});save();closeModal();devicesPage();toast('ডিভাইস সেভ হয়েছে')}
+function removeDevice(i){data.devices.splice(i,1);save();devicesPage();toast('ডিভাইস সরানো হয়েছে')}
+function requestsPage(){
+ let rows=data.requests.map((r,i)=>`<div class="item"><div class="avatar">♧</div><div class="itemmain"><b>${esc(r.name)}</b><small>${esc(r.note||'Guest request')} • ${esc(r.date)}</small></div><span class="badge ${r.status==='Approved'?'green':r.status==='Rejected'?'red':'amber'}">${r.status}</span></div>${r.status==='Pending'?`<div class="actions" style="margin:0 0 10px 50px"><button class="action green" onclick="decide(${i},'Approved')">Accept</button><button class="action danger" onclick="decide(${i},'Rejected')">Reject</button></div>`:''}`).join('');
+ document.getElementById('view').innerHTML=pageHead('Access Requests','অনুমতির অনুরোধের লোকাল ডেমো')+`<div class="card"><div class="row"><b style="font-size:13px">Requests</b><span class="badge">${data.requests.filter(x=>x.status==='Pending').length} pending</span></div>${rows||`<div class="empty"><div>♧</div><b>কোনো Request নেই</b>Phase 1-এ অনুরোধগুলো ডেমো হিসেবে যোগ করা যায়।</div>`}<button class="action light" style="width:100%;margin-top:12px" onclick="demoRequest()">＋ Add demo request</button></div><div class="notice">Accept/Reject এখানে শুধু ডেমো স্ট্যাটাস বদলায়। বাস্তব Guest Access চালু করতে Router Integration প্রয়োজন।</div>`;
 }
-function demoAction(action){
- alert('Demo Request: '+action);
- document.getElementById('requestList').innerHTML='';
- document.getElementById('pendingCount').textContent='0';
-}
+function demoRequest(){data.requests.unshift({name:'Guest Device',note:'Demo access request',status:'Pending',date:new Date().toLocaleString('bn-BD')});save();requestsPage();toast('ডেমো Request যোগ হয়েছে')}
+function decide(i,s){data.requests[i].status=s;data.history.unshift({title:data.requests[i].name+' — '+s,date:new Date().toLocaleString('bn-BD')});save();requestsPage();toast(s==='Approved'?'ডেমোতে Accept করা হয়েছে':'ডেমোতে Reject করা হয়েছে')}
+function securityPage(){document.getElementById('view').innerHTML=pageHead('Security Center','নিরাপত্তা বিষয়ক তথ্য ও নির্দেশনা')+`<div class="card"><div class="row"><b>App security checklist</b><span class="badge amber">Setup guide</span></div>${[['♙','Owner verification','পরবর্তী সংস্করণে যুক্ত হবে'],['♧','Unknown device alert','রাউটার ইন্টিগ্রেশন প্রয়োজন'],['▣','Router access control','মডেলভিত্তিক API প্রয়োজন'],['⌑','Credential protection','Android secure storage প্রয়োজন']].map(x=>`<div class="item"><div class="avatar">${x[0]}</div><div class="itemmain"><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div><div class="notice">শুধু অ্যাপ ইনস্টল করলে WiFi পাসওয়ার্ড সুরক্ষিত হয় না। রাউটারের নিজস্ব নিরাপত্তা সেটিংসও ঠিক রাখতে হবে।</div>`}
+function historyPage(){document.getElementById('view').innerHTML=pageHead('Access History','ফোনে সংরক্ষিত কার্যক্রম')+`<div class="card">${data.history.map(h=>`<div class="item"><div class="avatar">◷</div><div class="itemmain"><b>${esc(h.title)}</b><small>${esc(h.date)}</small></div></div>`).join('')||`<div class="empty"><div>◷</div><b>এখনো কোনো History নেই</b>Request-এর ডেমো সিদ্ধান্ত এখানে দেখা যাবে।</div>`}<button class="action danger" style="width:100%;margin-top:12px" onclick="clearHistory()">Clear history</button></div>`}
+function clearHistory(){if(confirm('সব History মুছে ফেলবেন?')){data.history=[];save();historyPage()}}
+function guestPage(){document.getElementById('view').innerHTML=pageHead('Guest Access','অতিথি ব্যবহারের পরিকল্পনা')+`<div class="card"><div class="empty"><div>♧</div><b>Guest Access Setup</b>Guest Network ও অনুমতি ব্যবস্থা পরবর্তী Router Integration পর্যায়ে সক্রিয় হবে।</div><div class="notice">QR scan বা popup একা অননুমোদিত WiFi সংযোগ আটকাতে পারে না। রাউটারে Captive Portal/Guest Network enforcement লাগবে।</div><button class="action" style="width:100%" onclick="go('router')">Set up router first</button></div>`}
+function qrPage(){document.getElementById('view').innerHTML=pageHead('QR Tools','QR ফিচারের পরিকল্পনা')+`<div class="card"><div class="empty"><div>▦</div><b>QR Tools</b>Offline Phase 1-এ QR generator/scanner সংযুক্ত করা হয়নি।</div><p class="muted">পরবর্তী সংস্করণে QR দিয়ে Guest Portal খোলা বা Router profile import করার সুবিধা যোগ করা যাবে।</p></div>`}
+function settingsPage(){document.getElementById('view').innerHTML=pageHead('Settings','অ্যাপের পছন্দ ও লোকাল ডেটা')+`<div class="card"><div class="row"><div><b style="font-size:13px">Funny popup messages</b><div class="small">মজার বার্তা দেখানোর পছন্দ</div></div><button class="switch ${data.settings.funny?'on':''}" onclick="toggleSetting('funny')"></button></div><hr><div class="row"><div><b style="font-size:13px">Notifications</b><div class="small">অ্যাপের লোকাল নোটিশ</div></div><button class="switch ${data.settings.notifications?'on':''}" onclick="toggleSetting('notifications')"></button></div><hr><div class="row"><div><b style="font-size:13px">Language</b><div class="small">বাংলা / English</div></div><span class="badge">বাংলা</span></div><hr><div class="row"><div><b style="font-size:13px">Storage</b><div class="small">ডেটা এই ফোনে সেভ হয়</div></div><span class="badge green">Local</span></div></div><div class="card"><b style="font-size:13px">Local data management</b><p class="muted">ডেটা মুছলে সংরক্ষিত Router profile, Devices, Requests ও History মুছে যাবে।</p><button class="action danger" style="width:100%" onclick="resetData()">Reset app data</button></div>`}
+function toggleSetting(k){data.settings[k]=!data.settings[k];save();settingsPage()}
+function resetData(){if(confirm('সব লোকাল ডেটা মুছে অ্যাপ রিসেট করবেন?')){data=JSON.parse(JSON.stringify(defaults));save();go('home');toast('App data reset হয়েছে')}}
+function helpPage(){document.getElementById('view').innerHTML=pageHead('Help Center','অফলাইন সহায়িকা')+`<div class="card"><b>WiFiGuard কী?</b><p class="muted">WiFiGuard হলো রাউটার অ্যাক্সেস পরিচালনার পরিকল্পিত অ্যাপ। এই Phase 1-এ UI এবং লোকাল ডেটা ব্যবস্থাপনা তৈরি করা হয়েছে।</p><hr><b>ইন্টারনেট ছাড়া কী চলবে?</b><p class="muted">মেনু, সংরক্ষিত তথ্য, সেটিংস ও লোকাল ইতিহাস। Live router status, remote access ও cloud notification চলবে না।</p><hr><b>কেন সব Router একইভাবে কাজ করে না?</b><p class="muted">প্রতিটি ব্র্যান্ড ও মডেলের API এবং access-control সুবিধা আলাদা। তাই আলাদা ইন্টিগ্রেশন দরকার।</p></div>`}
+function aboutPage(){document.getElementById('view').innerHTML=pageHead('About WiFiGuard','SMART WIFI ACCESS CONTROL')+`<div class="card" style="text-align:center;padding:25px"><div class="logo" style="margin:auto;width:60px;height:60px;font-size:30px">⌁</div><h2 style="margin:12px 0 3px">WiFiGuard</h2><p class="muted">Your WiFi, Your Rules.</p><span class="badge">Phase 1 • Offline UI</span><p class="small" style="line-height:1.7;margin-top:18px">এই সংস্করণটি একটি Offline-first UI prototype। এটি এখনো বাস্তব Router Control বা Internet Access Block করে না।</p></div>`}
+function showNotifications(){showModal(`<div class="row"><h3>Notifications</h3><button class="close" onclick="closeModal()">✕</button></div><div class="empty"><div>♧</div><b>কোনো নতুন নোটিফিকেশন নেই</b>অনলাইন Push Notification পরবর্তী সংস্করণে যুক্ত হবে।</div>`)}
+function showModal(s){document.getElementById('modal').innerHTML=s;document.getElementById('modalwrap').classList.add('show')}
+function closeModal(){document.getElementById('modalwrap').classList.remove('show')}
+function init(){home();try{if(navigator.onLine)document.getElementById('netText').textContent='Internet available • Local data mode'}window.addEventListener('online',()=>document.getElementById('netText').textContent='Internet available • Local data mode');window.addEventListener('offline',()=>document.getElementById('netText').textContent='Offline-ready • Local mode')}catch(e){}}
+init();
 </script>
 </body>
 </html>
