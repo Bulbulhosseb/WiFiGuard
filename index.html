@@ -3,166 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#100b20">
-<title>WiFiGuard</title>
+<meta name="theme-color" content="#f4f6ff">
+<title>WiFiGuard Premium</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#100b20;color:white;
+ margin:0;background:#f4f6ff;color:#17183b;
  font-family:Arial,"Noto Sans Bengali",sans-serif;
 }
 header{
- padding:20px;display:flex;align-items:center;
- justify-content:space-between;
- background:#19132b;border-bottom:1px solid #30234c;
+ height:70px;padding:0 17px;background:white;
+ display:flex;align-items:center;justify-content:space-between;
  position:sticky;top:0;z-index:5;
+ border-bottom:1px solid #e8e8f2;
 }
-.logo{font-size:23px;font-weight:800;color:#c6a4ff}
-.logo span{color:white}
-button{
- border:0;border-radius:12px;padding:13px;
- font-size:14px;font-weight:bold;cursor:pointer;
-}
-.main{padding:17px;padding-bottom:90px}
-.card{
- background:linear-gradient(145deg,#24183e,#19132c);
- border:1px solid #3c2b5d;border-radius:18px;
- padding:17px;margin-bottom:15px;
-}
-.hero{
- background:linear-gradient(135deg,#6536b5,#25154b);
- text-align:center;padding:25px 15px;
-}
-.hero .wifi{font-size:55px}
-h2{font-size:19px;margin:5px 0 13px}
-h3{font-size:15px;margin:0 0 10px}
-p{font-size:13px;color:#bdb1d5;line-height:1.6}
-.status{
- display:inline-block;background:#174a38;color:#70efad;
- padding:7px 13px;border-radius:30px;font-size:12px;
-}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.stat strong{font-size:26px;display:block;margin:9px 0}
-.stat small{color:#bdb1d5}
-.stat .ico{font-size:24px}
-.primary{background:#8251df;color:white;width:100%}
-.green{background:#087e52;color:white;flex:1}
-.red{background:#a92b51;color:white;flex:1}
-.gray{background:#382b50;color:white;width:100%}
-.row{display:flex;gap:9px;align-items:center}
-.device{
- display:flex;align-items:center;gap:12px;
- padding:13px 0;border-bottom:1px solid #392c50;
-}
-.device:last-child{border:0}
-.device .phone{font-size:27px}
-.device .info{flex:1}
-.device small{color:#aaa0bd}
-.online{color:#66e9a6;font-size:12px}
-.blocked{color:#ff718c;font-size:12px}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#1b1430;border-top:1px solid #392b55;
- display:flex;justify-content:space-around;
- padding:12px 4px;z-index:6;
-}
-nav button{
- background:none;color:#bcaed7;
- font-size:11px;padding:7px 5px;
-}
-nav button.active{color:#c59cff}
-nav span{display:block;font-size:20px;margin-bottom:4px}
+.logo{font-size:23px;font-weight:900;color:#35128b}
+.logo span{color:#2875ec}
+button{border:0;border-radius:13px;padding:13px;
+ font-weight:bold;font-size:13px;cursor:pointer}
+main{max-width:650px;margin:auto;padding:15px 14px 100px}
 .page{display:none}
 .page.active{display:block}
-input,select{
- width:100%;padding:14px;margin:8px 0 15px;
- background:#100b20;color:white;
- border:1px solid #554171;border-radius:10px;
- outline:none;
+.hero{
+ background:linear-gradient(120deg,#7025d9,#1258e8);
+ color:white;border-radius:23px;padding:22px;
+ position:relative;overflow:hidden;min-height:220px;
+ box-shadow:0 10px 25px #5633bf30;
 }
-label{font-size:13px;color:#d7c9ec}
+.hero h1{font-size:26px;margin:0 0 10px}
+.hero p{font-size:13px;line-height:1.6;color:#e6e9ff}
+.router{position:absolute;right:3px;bottom:12px;width:47%;max-width:220px}
+.pill{
+ display:inline-block;padding:9px 13px;border-radius:30px;
+ background:#064b5977;border:1px solid #63ead6;
+ font-size:11px;font-weight:bold;
+}
+.card{
+ background:white;border:1px solid #e6e8f2;
+ border-radius:19px;padding:16px;margin-top:14px;
+ box-shadow:0 5px 18px #29335e09;
+}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+h2{font-size:19px;margin:5px 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+.muted{font-size:12px;color:#8589a2;line-height:1.6}
+.small{font-size:11px;color:#8589a2}
+.status{
+ background:#e2fbf0;color:#07865e;
+ padding:8px 12px;border-radius:30px;font-size:11px;font-weight:bold;
+}
+.networkicon{
+ width:48px;height:48px;border-radius:15px;
+ background:#f0eaff;display:grid;place-items:center;
+ font-size:27px;color:#702bd5;
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.stat{background:white;border:1px solid #e5e8f2;border-radius:17px;padding:14px}
+.stat strong{display:block;font-size:28px;margin:5px 0}
+.stat small{font-size:11px;color:#777c98}
+.purple{background:#f0eaff;border-color:#d9c8ff}
+.blue{background:#eaf3ff;border-color:#c9ddff}
+.green{background:#e7fbf2;border-color:#b9f0d7}
+.pink{background:#fff0f5;border-color:#ffd0df}
+.primary{
+ background:linear-gradient(110deg,#6427d8,#1768e8);
+ color:white;width:100%;
+}
+.soft{background:#f0eaff;color:#5825ba}
+.danger{background:#fff0f3;color:#c52d50}
+.success{background:#e4fbf2;color:#087c59}
+.gray{background:#f4f5fb;color:#414466}
+input,select{
+ width:100%;padding:13px;border:1px solid #dfe2f0;
+ border-radius:11px;background:#fbfcff;margin:8px 0 14px;
+ color:#17183b;font-size:14px;
+}
+label{font-size:12px;font-weight:bold;color:#555b7c}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#ffffffed;backdrop-filter:blur(12px);
+ border-top:1px solid #e5e8f2;
+ display:flex;justify-content:space-around;
+ padding:8px 3px;z-index:8;
+}
+nav button{background:none;color:#8589a2;font-size:10px;padding:7px}
+nav button b{display:block;font-size:20px;margin-bottom:3px}
+nav button.active{color:#6427d8}
 .modal{
- display:none;position:fixed;inset:0;
- background:#000b;z-index:20;
- align-items:center;justify-content:center;padding:20px;
+ display:none;position:fixed;inset:0;background:#11152b99;
+ z-index:20;align-items:center;justify-content:center;padding:20px;
 }
 .modalbox{
- background:#24183e;border:1px solid #7553a4;
- border-radius:20px;padding:22px;width:100%;max-width:390px;
+ background:white;border-radius:23px;padding:22px;
+ width:100%;max-width:380px;text-align:center;
 }
-.modalbox h2{text-align:center;color:#d0aaff}
-.modalbox p{text-align:center}
-.footer{text-align:center;color:#807391;font-size:11px;padding:15px}
+.modalbox h2{color:#6427d8}
+.emoji{font-size:52px}
+.notice{
+ background:#fff8e7;border:1px solid #ffe4a5;
+ color:#77561b;padding:12px;border-radius:12px;
+ font-size:12px;line-height:1.6;
+}
+.device{padding:13px 0;border-bottom:1px solid #eee}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode button{background:#eee9fc;color:#5424b2}
+.mode button.selected{background:#6427d8;color:white}
+.footer{text-align:center;padding:20px;color:#aaa;font-size:10px}
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="logo">🛡 WiFi<span>Guard</span></div>
- <button class="gray" style="width:auto;padding:10px" onclick="showPage('requests')">🔔</button>
+ <button class="gray" onclick="showPage('requests')">
+ 🔔 <span id="bell">0</span>
+ </button>
 </header>
 
-<main class="main">
+<main>
 
+<!-- HOME -->
 <section id="home" class="page active">
 
- <div class="card hero">
-  <div class="wifi">🛡️</div>
-  <h2>Welcome to WiFiGuard</h2>
-  <p>Your WiFi. Your Permission.</p>
-  <span class="status">● Demo Mode</span>
+ <div class="hero">
+  <h1>Smart WiFi<br>Protection</h1>
+  <p>Your WiFi. Your Permission.<br>
+  Every new device needs your approval.</p>
+  <span class="pill">🛡 AUTOMATIC LOCK ON</span>
+
+  <!-- Router Illustration -->
+  <svg class="router" viewBox="0 0 240 150">
+   <path d="M55 67 L42 5 M185 67 L198 5"
+    stroke="#e9efff" stroke-width="7" stroke-linecap="round"/>
+   <path d="M85 35 Q120 -2 155 35
+   M96 48 Q120 24 144 48
+   M108 60 Q120 49 132 60"
+    fill="none" stroke="#63efff" stroke-width="8"
+    stroke-linecap="round"/>
+   <path d="M23 75 Q120 54 217 75 L207 111
+   Q120 135 33 111Z"
+    fill="#f5f7ff" stroke="#b7c9ff" stroke-width="3"/>
+   <circle cx="82" cy="103" r="4" fill="#13a6ff"/>
+   <circle cx="100" cy="105" r="4" fill="#13a6ff"/>
+   <circle cx="118" cy="106" r="4" fill="#13a6ff"/>
+   <path d="M170 76 L190 84 L190 105
+   Q185 122 170 129 Q155 122 150 105 L150 84Z"
+   fill="#2679ec" stroke="#9cecff" stroke-width="3"/>
+   <path d="M160 102 L168 110 L182 94"
+   fill="none" stroke="white" stroke-width="5"/>
+  </svg>
  </div>
 
  <div class="card">
-  <h3>📡 My WiFi Network</h3>
-  <h2 id="networkName">My WiFi Network</h2>
-  <p id="networkStatus">Router এখনো Setup করা হয়নি।</p>
-  <button class="primary" onclick="showPage('setup')">＋ Add My Router</button>
+  <div class="row between">
+   <div class="row">
+    <div class="networkicon">📶</div>
+    <div>
+     <h3 id="networkName">My WiFi Network</h3>
+     <div class="small" id="networkInfo">Router Setup Required</div>
+    </div>
+   </div>
+   <span class="status" id="routerStatus">NOT SET</span>
+  </div>
+  <button class="primary" style="margin-top:14px"
+   onclick="showPage('setup')">＋ Connect My Router</button>
  </div>
 
- <div class="grid">
-  <div class="card stat">
-   <div class="ico">📱</div>
-   <strong>0</strong><small>Connected Devices</small>
+ <div class="stats">
+  <div class="stat purple">📱
+   <strong id="connected">0</strong>
+   <small>Connected Devices</small>
   </div>
-  <div class="card stat">
-   <div class="ico">⏳</div>
-   <strong id="pendingCount">0</strong><small>Pending Requests</small>
+  <div class="stat blue">⏳
+   <strong id="pending">0</strong>
+   <small>Pending Requests</small>
   </div>
-  <div class="card stat">
-   <div class="ico">🛡️</div>
-   <strong>0</strong><small>Approved Devices</small>
+  <div class="stat green">🛡️
+   <strong id="approved">0</strong>
+   <small>Approved Devices</small>
   </div>
-  <div class="card stat">
-   <div class="ico">🚫</div>
-   <strong>0</strong><small>Blocked Devices</small>
+  <div class="stat pink">🚫
+   <strong id="blocked">0</strong>
+   <small>Blocked Devices</small>
   </div>
  </div>
 
  <div class="card">
-  <h3>🔔 Connection Requests</h3>
-  <p>নতুন ডিভাইসের অনুমতির অনুরোধ এখানে দেখা যাবে।</p>
-  <button class="gray" onclick="showPage('requests')">View Requests</button>
+  <div class="row between">
+   <h3>🔒 Automatic WiFi Lock</h3>
+   <span class="status">ALWAYS ON</span>
+  </div>
+  <p class="muted">
+   নতুন ডিভাইসের Internet Access মালিকের অনুমতি ছাড়া
+   দেওয়া হবে না। Guest Mode থেকে Lock বন্ধ করা যাবে না।
+  </p>
+  <div class="notice">
+   Demo Mode: বাস্তবে Router Integration প্রয়োজন।
+  </div>
  </div>
 
  <div class="card">
-  <h3>⚙️ Quick Settings</h3>
-  <button class="gray" onclick="showPage('devices')">📱 Manage Devices</button><br><br>
-  <button class="gray" onclick="showPage('setup')">📡 Router Setup</button><br><br>
-  <button class="gray" onclick="openFunny()">😂 Funny Popup Preview</button>
+  <h3>⚡ Quick Actions</h3>
+  <div class="row" style="margin-top:12px">
+   <button class="soft" style="flex:1"
+    onclick="showPage('setup')">📡 Router Setup</button>
+   <button class="gray" style="flex:1"
+    onclick="showPage('devices')">📱 Devices</button>
+  </div>
  </div>
 
 </section>
 
+<!-- ROUTER SETUP -->
 <section id="setup" class="page">
- <h2>📡 Easy Router Setup</h2>
- <p>কয়েকটি সহজ ধাপে নিজের Router যুক্ত করার চেষ্টা করুন।</p>
+ <h2>📡 Router Setup</h2>
+ <p class="muted">নিজের Router-এর তথ্য যুক্ত করুন।</p>
 
  <div class="card">
-  <h3>Step 1: Select Router Brand</h3>
-  <label>Router Company</label>
+  <label>Router Brand</label>
   <select id="brand">
    <option>TP-Link</option>
    <option>Tenda</option>
@@ -170,125 +231,283 @@ label{font-size:13px;color:#d7c9ec}
    <option>ZTE</option>
    <option>Xiaomi</option>
    <option>D-Link</option>
-   <option>Other / Unknown</option>
+   <option>Other</option>
   </select>
 
-  <label>Router Model (Optional)</label>
-  <input id="model" placeholder="যেমন: Archer C6">
+  <label>Router Model</label>
+  <input id="model" placeholder="Archer C6">
 
-  <label>Router Gateway IP</label>
-  <input id="gateway" placeholder="যেমন: 192.168.1.1">
+  <label>WiFi Network Name</label>
+  <input id="ssid" placeholder="My Home WiFi">
 
-  <button class="primary" onclick="checkRouter()">Continue →</button>
+  <label>Gateway IP</label>
+  <input id="gateway" placeholder="192.168.1.1">
+
+  <button class="primary" onclick="saveRouter()">
+   Save Router Details
+  </button>
  </div>
 
- <div class="card">
-  <h3>🔍 Router খুঁজে পাচ্ছেন না?</h3>
-  <p>ফোনের WiFi Settings থেকে Gateway বা Router IP দেখুন।</p>
-  <button class="gray" onclick="alert('ফোনের Settings → WiFi → Connected Network → Advanced → Gateway দেখুন।')">How to Find Router IP</button>
- </div>
-</section>
-
-<section id="devices" class="page">
- <h2>📱 Connected Devices</h2>
- <div class="card">
-  <p>বাস্তব ডিভাইসের তথ্য Router Integration যুক্ত হওয়ার পর দেখা যাবে।</p>
-  <div id="deviceList">এখনো কোনো ডিভাইস পাওয়া যায়নি।</div>
+ <div class="notice" style="margin-top:14px">
+  Router Admin Password এই Demo-তে দেবেন না।
+  বাস্তব Access Control-এর জন্য Router API Integration প্রয়োজন।
  </div>
 </section>
 
+<!-- REQUESTS -->
 <section id="requests" class="page">
- <h2>🔔 Approval Requests</h2>
- <div class="card">
-  <p>নতুন ডিভাইসের Request এলে এখানে দেখা যাবে।</p>
-  <p>বাস্তব Approve / Reject কার্যক্রম Router-এর সঙ্গে সংযোগ হওয়ার পর চালু হবে।</p>
-  <button class="primary" onclick="demoRequest()">Preview Demo Request</button>
-  <div id="requestList"></div>
+ <h2>🔔 Connection Requests</h2>
+
+ <div class="mode">
+  <button id="ownerBtn" class="selected"
+   onclick="setMode('owner')">🛡 Owner Mode</button>
+  <button id="guestBtn"
+   onclick="setMode('guest')">📱 Guest Mode</button>
+ </div>
+
+ <div class="card" id="ownerPanel">
+  <h3>Pending Requests</h3>
+  <div id="requestList" class="muted">
+   এখন কোনো Request নেই।
+  </div>
+ </div>
+
+ <div class="card" id="guestPanel" style="display:none">
+  <h3>Request WiFi Access</h3>
+  <label>Your Device Name</label>
+  <input id="guestName" placeholder="My Android Phone">
+  <button class="primary" onclick="sendRequest()">
+   Send Permission Request
+  </button>
+  <p class="muted">
+   Demo Request। বাস্তবে মালিকের ফোনে পাঠাতে Backend প্রয়োজন।
+  </p>
  </div>
 </section>
 
+<!-- DEVICES -->
+<section id="devices" class="page">
+ <h2>📱 Device Management</h2>
+ <div class="card">
+  <h3>Approved Devices</h3>
+  <div id="deviceList" class="muted">
+   এখনো কোনো Demo Device নেই।
+  </div>
+ </div>
+ <div class="card">
+  <h3>🚫 Blocked Devices</h3>
+  <div id="blockedList" class="muted">
+   কোনো Blocked Device নেই।
+  </div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
 <section id="settings" class="page">
- <h2>⚙️ Settings</h2>
+ <h2>⚙ Settings</h2>
  <div class="card">
-  <h3>WiFiGuard Settings</h3>
-  <p>App Version: 1.0.0 Demo</p>
-  <p>Theme: Dark Purple + Neon Blue</p>
-  <p>Security: Router Integration Pending</p>
-  <button class="gray" onclick="openFunny()">Funny Popup Preview</button>
+  <h3>Security Policy</h3>
+  <div class="row between">
+   <span>Automatic WiFi Lock</span>
+   <span class="status">ALWAYS ON</span>
+  </div>
+  <p class="muted">
+   Owner Approval ছাড়া নতুন ডিভাইস Internet Access পাবে না।
+  </p>
+  <hr style="border:0;border-top:1px solid #eee">
+  <p>App Version: 1.0 Prototype</p>
+  <p>Design: Premium Edition</p>
  </div>
 </section>
 
-<div class="footer">WiFiGuard © 2026 · Your WiFi. Your Permission.</div>
+<div class="footer">
+ WiFiGuard © 2026 · Your WiFi. Your Permission.
+</div>
 </main>
 
 <nav>
- <button class="active" onclick="showPage('home',this)"><span>⌂</span>Home</button>
- <button onclick="showPage('devices',this)"><span>📱</span>Devices</button>
- <button onclick="showPage('requests',this)"><span>🔔</span>Requests</button>
- <button onclick="showPage('setup',this)"><span>📡</span>Setup</button>
- <button onclick="showPage('settings',this)"><span>⚙️</span>Settings</button>
+ <button class="active" onclick="showPage('home',this)">
+  <b>⌂</b>Home</button>
+ <button onclick="showPage('devices',this)">
+  <b>▣</b>Devices</button>
+ <button onclick="showPage('requests',this)">
+  <b>🔔</b>Requests</button>
+ <button onclick="showPage('setup',this)">
+  <b>📡</b>Setup</button>
+ <button onclick="showPage('settings',this)">
+  <b>⚙</b>Settings</button>
 </nav>
 
+<!-- FUNNY POPUP -->
 <div class="modal" id="funny">
  <div class="modalbox">
-  <h2>😎 দাঁড়ান!</h2>
-  <div style="font-size:55px;text-align:center">👮‍♂️🛑</div>
-  <h2 style="color:white">এই WiFi কি আপনার বাবার?</h2>
-  <p>মালিকের অনুমতি ছাড়া এখানে ইন্টারনেট চালানো নিষেধ! 😂</p>
-  <div style="background:#6d45b4;padding:12px;border-radius:12px;text-align:center">
-   🛡 Owner Approval Required
-  </div>
+  <div class="emoji">👮‍♂️🛑</div>
+  <h2>এই WiFi কি আপনার বাবার? 😂</h2>
+  <p>
+   মালিকের অনুমতি ছাড়া এখানে Internet ব্যবহার
+   করা যাবে না!
+  </p>
   <p>আপনার Request মালিকের কাছে পাঠানো হয়েছে।</p>
-  <button class="primary" onclick="closeFunny()">ঠিক আছে 😂</button>
+  <button class="primary" onclick="closeFunny()">
+   ঠিক আছে 😂
+  </button>
  </div>
 </div>
 
 <script>
+let requests=[];
+let approved=[];
+let blocked=[];
+let mode='owner';
+
 function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.page')
+ .forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+ document.querySelectorAll('nav button')
+ .forEach(b=>b.classList.remove('active'));
+
  if(btn)btn.classList.add('active');
- else document.querySelectorAll('nav button')[0].classList.add('active');
+ else{
+  let ids=['home','devices','requests','setup','settings'];
+  document.querySelectorAll('nav button')[ids.indexOf(id)]
+  .classList.add('active');
+ }
 }
-function openFunny(){
+
+function setMode(m){
+ mode=m;
+ document.getElementById('ownerPanel').style.display=
+ m==='owner'?'block':'none';
+ document.getElementById('guestPanel').style.display=
+ m==='guest'?'block':'none';
+
+ document.getElementById('ownerBtn')
+ .classList.toggle('selected',m==='owner');
+ document.getElementById('guestBtn')
+ .classList.toggle('selected',m==='guest');
+}
+
+function sendRequest(){
+ let name=document.getElementById('guestName')
+ .value.trim()||'Android Device';
+
+ requests.push({
+  id:Date.now(),
+  name:name,
+  status:'Pending'
+ });
+
+ render();
  document.getElementById('funny').style.display='flex';
 }
+
 function closeFunny(){
  document.getElementById('funny').style.display='none';
 }
-function checkRouter(){
- let brand=document.getElementById('brand').value;
- let model=document.getElementById('model').value;
+
+function approve(id){
+ let r=requests.find(x=>x.id===id);
+ if(!r)return;
+
+ r.status='Approved';
+ approved.push(r.name);
+ render();
+
+ alert('Demo Approval Successful! বাস্তবে Router API দিয়ে Access দিতে হবে।');
+}
+
+function reject(id){
+ let r=requests.find(x=>x.id===id);
+ if(!r)return;
+ r.status='Rejected';
+ render();
+}
+
+function block(name){
+ approved=approved.filter(x=>x!==name);
+ blocked.push(name);
+ render();
+}
+
+function unblock(name){
+ blocked=blocked.filter(x=>x!==name);
+ render();
+}
+
+function render(){
+ let pending=requests.filter(x=>x.status==='Pending');
+
+ document.getElementById('pending').textContent=pending.length;
+ document.getElementById('bell').textContent=pending.length;
+ document.getElementById('approved').textContent=approved.length;
+ document.getElementById('blocked').textContent=blocked.length;
+
+ document.getElementById('requestList').innerHTML=
+ pending.length?pending.map(r=>`
+ <div class="device">
+  <b>📱 ${escapeHTML(r.name)}</b>
+  <p class="small">New Device · Pending Approval</p>
+  <div class="row">
+   <button class="success" style="flex:1"
+    onclick="approve(${r.id})">✓ Approve</button>
+   <button class="danger" style="flex:1"
+    onclick="reject(${r.id})">✕ Reject</button>
+  </div>
+ </div>`).join(''):'এখন কোনো Pending Request নেই।';
+
+ document.getElementById('deviceList').innerHTML=
+ approved.length?approved.map(n=>`
+ <div class="device row between">
+  <b>📱 ${escapeHTML(n)}</b>
+  <button class="danger" onclick="block('${escapeJS(n)}')">
+   Block
+  </button>
+ </div>`).join(''):'এখনো কোনো Approved Device নেই।';
+
+ document.getElementById('blockedList').innerHTML=
+ blocked.length?blocked.map(n=>`
+ <div class="device row between">
+  <b>🚫 ${escapeHTML(n)}</b>
+  <button class="soft" onclick="unblock('${escapeJS(n)}')">
+   Unblock
+  </button>
+ </div>`).join(''):'কোনো Blocked Device নেই।';
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+function escapeJS(s){
+ return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+}
+
+function saveRouter(){
+ let ssid=document.getElementById('ssid').value.trim();
  let ip=document.getElementById('gateway').value.trim();
- if(!ip){
-  alert('Router Gateway IP লিখুন।');
+
+ if(!ssid||!ip){
+  alert('Network Name ও Gateway IP লিখুন।');
   return;
  }
- let valid=/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/.test(ip);
- if(!valid){
+ if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)){
   alert('সঠিক IPv4 Gateway IP লিখুন।');
   return;
  }
- alert('Router তথ্য নেওয়া হয়েছে।\\nBrand: '+brand+'\\nModel: '+(model||'Unknown')+'\\nGateway: '+ip+'\\n\\nএটি এখনো শুধু Demo Setup। বাস্তব Router Integration পরের ধাপে যুক্ত হবে।');
+
+ document.getElementById('networkName').textContent=ssid;
+ document.getElementById('networkInfo').textContent=
+ ip+' · '+document.getElementById('brand').value;
+ document.getElementById('routerStatus').textContent='SAVED';
+
+ alert('Router Details Demo-তে Saved হয়েছে। বাস্তব Router এখনো Connect হয়নি।');
 }
-function demoRequest(){
- let list=document.getElementById('requestList');
- list.innerHTML=`
- <hr style="border-color:#49345f">
- <h3>📱 Demo Android Device</h3>
- <p>Demo Request · বাস্তব ডিভাইস নয়</p>
- <div class="row">
- <button class="green" onclick="demoAction('Approved')">Approve</button>
- <button class="red" onclick="demoAction('Rejected')">Reject</button>
- </div>`;
- document.getElementById('pendingCount').textContent='1';
-}
-function demoAction(action){
- alert('Demo Request: '+action);
- document.getElementById('requestList').innerHTML='';
- document.getElementById('pendingCount').textContent='0';
-}
+
+render();
 </script>
 </body>
 </html>
